@@ -206,7 +206,7 @@ const DashboardLayout = ({ children, title = "Dashboard", headerRight }) => {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '12px'
-        }}>
+        }} className="dashboard-header">
           <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 500, color: '#1a1f36' }}>{title}</h2>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
             {headerRight || <span style={{ color: '#64748b', fontSize: '14px' }}>Welcome, {user.name?.split(' ')[0] || 'Team'}</span>}
@@ -227,6 +227,7 @@ const DashboardLayout = ({ children, title = "Dashboard", headerRight }) => {
           .main-body { padding: 16px !important; }
           .mobile-overlay { display: block !important; }
           .mobile-sidebar { display: block !important; }
+          .dashboard-header { padding: 16px 16px 16px 60px !important; }
         }
         @media (min-width: 769px) {
           .mobile-overlay, .mobile-sidebar, .hamburger-btn { display: none !important; }

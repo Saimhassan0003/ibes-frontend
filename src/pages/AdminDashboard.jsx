@@ -187,7 +187,7 @@ export default function AdminDashboard() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   const headerRight = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
       <div style={{ position: 'relative' }}>
         <button 
           onClick={() => setShowNotifications(!showNotifications)}
@@ -243,7 +243,8 @@ export default function AdminDashboard() {
     <button 
       onClick={onClick}
       style={{
-        flex: 1,
+        flex: '1 1 150px',
+        minWidth: '150px',
         backgroundColor: '#fff',
         padding: '24px',
         borderRadius: '16px',
@@ -275,8 +276,8 @@ export default function AdminDashboard() {
   return (
     <DashboardLayout title="" headerRight={headerRight}>
       <div style={{ maxWidth: '1100px', margin: '0 auto', fontFamily: 'Inter, sans-serif' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <button onClick={() => navigate('/')} style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', gap: '8px', color: '#64748b', cursor: 'pointer', fontSize: '14px', fontWeight: 500 }}>
                <ChevronLeft size={18} /> Back to Home
             </button>
@@ -361,7 +362,7 @@ export default function AdminDashboard() {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {filteredApplications.map(app => (
-              <div key={app._id} style={{ border: '1px solid #eaeaea', borderRadius: '8px', padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fafafa' }}>
+              <div key={app._id} style={{ border: '1px solid #eaeaea', borderRadius: '8px', padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fafafa', flexWrap: 'wrap', gap: '16px' }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '16px', color: '#1a1f36', marginBottom: '4px' }}>{app.fullName}</div>
                   <div style={{ display: 'flex', gap: '12px', marginBottom: '8px' }}>

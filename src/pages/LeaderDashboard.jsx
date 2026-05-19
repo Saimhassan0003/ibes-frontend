@@ -214,7 +214,7 @@ export default function LeaderDashboard() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   const headerRight = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+    <div className="dashboard-title-right" style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
       <div style={{ position: 'relative' }}>
         <button 
           onClick={() => setShowNotifications(!showNotifications)}
@@ -289,29 +289,18 @@ export default function LeaderDashboard() {
   const StatusCard = ({ title, count, active, onClick, color, icon: Icon }) => (
     <button 
       onClick={onClick}
+      className="status-card-btn"
       style={{
-        flex: 1,
-        backgroundColor: '#fff',
-        padding: '24px',
-        borderRadius: '16px',
         border: `2px solid ${active ? color : '#f1f5f9'}`,
-        textAlign: 'left',
-        cursor: 'pointer',
-        transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
         boxShadow: active ? `0 10px 15px -3px ${color}22` : '0 4px 6px -1px rgba(0,0,0,0.05)',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '20px',
-        position: 'relative',
-        overflow: 'hidden'
       }}
     >
-      <div style={{ backgroundColor: `${color}11`, padding: '12px', borderRadius: '12px', color: color }}>
+      <div className="status-card-icon" style={{ backgroundColor: `${color}11`, color: color }}>
         <Icon size={24} />
       </div>
       <div>
-        <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', marginBottom: '4px' }}>{title}</div>
-        <div style={{ fontSize: '28px', fontWeight: 800, color: '#1e293b', lineHeight: 1 }}>{count}</div>
+        <div className="status-card-title">{title}</div>
+        <div className="status-card-count">{count}</div>
       </div>
       {active && (
         <div style={{ position: 'absolute', top: 0, right: 0, width: '4px', height: '100%', backgroundColor: color }} />

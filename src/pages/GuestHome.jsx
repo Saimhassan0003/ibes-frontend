@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogIn, FileText, ArrowRight } from 'lucide-react';
 
 export default function GuestHome() {
   const navigate = useNavigate();
@@ -10,22 +9,18 @@ export default function GuestHome() {
 
       {/* Navigation Bar */}
       <nav style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        padding: '20px 60px',
+        position: 'fixed',
+        top: 0, left: 0, right: 0,
+        padding: '14px 24px',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         zIndex: 10,
         backgroundColor: 'white',
-        backdropFilter: 'blur(8px)',
-        borderBottom: '1px solid rgba(0,0,0,0.05)'
+        borderBottom: '1px solid rgba(0,0,0,0.08)',
+        boxShadow: '0 1px 8px rgba(0,0,0,0.06)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center' }}>
-          <img src="/assets/images/logo.png" alt="IBES Logo" style={{ height: '60px', objectFit: 'contain' }} />
-        </div>
+        <img src="/assets/images/logo.png" alt="IBES Logo" style={{ height: '48px', objectFit: 'contain' }} />
 
         <button
           onClick={() => navigate('/login')}
@@ -33,9 +28,9 @@ export default function GuestHome() {
             backgroundColor: '#002677',
             color: '#fff',
             border: 'none',
-            padding: '10px 28px',
+            padding: '10px 22px',
             borderRadius: '4px',
-            fontSize: '14px',
+            fontSize: '13px',
             fontWeight: 700,
             cursor: 'pointer',
             textTransform: 'uppercase',
@@ -54,19 +49,20 @@ export default function GuestHome() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('/assets/images/hero_bg.png')`,
+        background: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/assets/images/hero_bg.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        padding: '100px 20px',
-        textAlign: 'center'
+        padding: '120px 24px 60px',
+        textAlign: 'center',
+        minHeight: '100vh'
       }}>
         <h1 style={{
-          maxWidth: '900px',
-          fontSize: '48px',
+          maxWidth: '800px',
+          fontSize: 'clamp(22px, 5vw, 48px)',
           fontWeight: 600,
           color: '#fff',
-          lineHeight: 1.2,
-          marginBottom: '60px',
+          lineHeight: 1.25,
+          marginBottom: '40px',
           textShadow: '0 2px 10px rgba(0,0,0,0.3)'
         }}>
           Developing people with <span style={{ color: '#fbbf24' }}>skills</span> and <span style={{ color: '#fbbf24' }}>knowledge</span> that equip them for current and future employment
@@ -78,28 +74,31 @@ export default function GuestHome() {
             backgroundColor: '#002677',
             color: '#fff',
             border: 'none',
-            padding: '18px 48px',
+            padding: '16px 36px',
             borderRadius: '4px',
-            fontSize: '15px',
+            fontSize: '14px',
             fontWeight: 700,
             cursor: 'pointer',
             textTransform: 'uppercase',
             letterSpacing: '1px',
             boxShadow: '0 4px 20px rgba(0,38,119,0.4)',
-            transition: 'all 0.2s',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px'
+            width: '100%',
+            maxWidth: '320px'
           }}
-          onMouseEnter={(e) => e.target.style.transform = 'translateY(-2px)'}
-          onMouseLeave={(e) => e.target.style.transform = 'translateY(0)'}
         >
           Application Form
         </button>
       </div>
 
-      {/* Footer (Copyright / Info) */}
-      <footer style={{ backgroundColor: '#fff', padding: '24px 60px', fontSize: '13px', color: '#718096', borderTop: '1px solid #edf2f7' }}>
+      {/* Footer */}
+      <footer style={{
+        backgroundColor: '#fff',
+        padding: '20px 24px',
+        fontSize: '12px',
+        color: '#718096',
+        borderTop: '1px solid #edf2f7',
+        textAlign: 'center'
+      }}>
         <p>© {new Date().getFullYear()} IBES Portal. All official documents are strictly handled by authorized personnel.</p>
       </footer>
     </div>
